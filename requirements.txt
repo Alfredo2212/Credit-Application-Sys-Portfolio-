@@ -1,18 +1,8 @@
-# Public stack packages referenced by this portfolio (not a runnable product install).
+# Public packages for the portfolio stub + stack reference (not a full product install).
 Flask>=2.3.0
 Flask-Cors>=4.0.0
-psycopg2-binary>=2.9.0
+pytest>=7.0.0
 python-dotenv>=1.0.0
-pypdf>=3.17.0
-pdfplumber>=0.10.0
-PyMuPDF>=1.23.0
-openpyxl>=3.1.0
-reportlab>=4.0.0
-Pillow>=10.0.0
-pdf2image>=1.16.0
-numpy>=1.24.0
-opencv-python>=4.8.0
-ultralytics>=8.0.0
-rapidfuzz>=3.0.0
-openai>=1.0.0
-requests>=2.32.0
+# Stack referenced in the README (optional; not required to run the stub tests):
+# psycopg2-binary, pypdf, pdfplumber, PyMuPDF, openpyxl, reportlab,
+# Pillow, ultralytics, rapidfuzz, openai, requests, opencv-python

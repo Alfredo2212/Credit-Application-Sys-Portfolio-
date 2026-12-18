@@ -1,11 +1,11 @@
-# Credit Automation AI
+# Credit Application System
 
-**One sentence:** end-to-end **credit document automation** — vehicle image routing, SLIK/IDEB PDF reading, FPK fulfillment, and Vision + LLM field extraction — on **Flask**, **PostgreSQL**, **YOLOv8**, **Google Cloud Vision**, and **OpenAI**. I am the **sole builder**.
+**One sentence:** end-to-end **credit application automation** — vehicle image routing, SLIK/IDEB PDF reading, FPK fulfillment, and Vision + LLM field extraction — on **Flask**, **PostgreSQL**, **YOLOv8**, **Google Cloud Vision**, and **OpenAI**. I am the **sole builder**.
 
 Scale: **multi-stage credit workflow** (application → verification → analysis → history), **~6 vehicle image classes**, automated **IDEB/SLIK → structured facilities**, **batch FPK fill** from KTP/docs, and **Vision + GPT-4o** autofill for identity/collateral documents.
 
 > **Portfolio preview.** Full source on request. No production data or secrets.
-> This repo is documentation-only; production modules are omitted.
+> Sample code here is a stub; production modules omitted.
 
 ## Architecture
 
@@ -77,7 +77,7 @@ berkas folder (KTP / BPKB / …)
 
 ## Case studies
 
-**1 — Class-routed vehicle pipeline.** One upload path is not enough: VIN stamps, engine stamps, cabin shots, and legal docs need different OCR and storage. A small YOLOv8 classifier labels the image first; routing decides crop vs store vs document pipeline. That keeps noisy “other” photos out of OCR and makes VIN/engine extraction a dedicated path instead of prompt-only guessing.
+**1 — Class-routed vehicle pipeline.** One upload path is not enough: VIN stamps, engine stamps, cabin shots, and legal docs need different OCR and storage. A small YOLOv8 classifier labels the image first; routing decides crop vs store vs document pipeline. That keeps noisy “other” photos out of OCR and makes VIN/engine extraction a dedicated path instead of prompt-only guessing. Sample in this repo: `POST /api/route` maps a label → action (no weights). Run `flask --app backend.app.main run` then `pytest backend/tests/test_image_routing.py -q`.
 
 **2 — IDEB / SLIK auto-read into credit facilities.** Analysts previously hunted PDF pages by hand. The pipeline finds SLIK headers, pulls active facility blocks (and related card / write-off sections when present), derives worst quality per bank, and writes structured rows for Excel and the application record — so analisa starts from facilities, not from raw PDF scrolling.
 
@@ -91,7 +91,7 @@ UI is a conventional internal web shell — not the hiring signal. This preview 
 
 Secrets and `.env`; production DB / uploads / logs / models / datasets; full Flask routers and services; identifiable IDEB Excel, FPK PDFs, NIK, amounts, accounts, or addresses. Demo or NDA walkthrough on request.
 
-Copy `.env.example` → `.env` only as a local checklist — it is not the product.
+The `backend/` tree is a **thin stub** (class → pipeline route + health). Copy `.env.example` → `.env` for local notes only — it is not the product.
 
 ## Contact
 
