@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Secrets & local config (never commit real values)
+.env
+.env.local
+.env.production
+*.pem
+*.key
+secrets.json
+config.json
+
+# Local runtime
+logs/
+*.log
+uploads/
+temp/
+tmp/
+*.db
+*.sqlite3
+
+# Models / datasets (large or sensitive — not for public preview)
+models/
+dataset/
+*.pt
+*.onnx
+runs/
+
+# Document / export artifacts
+*.pdf
+*.xlsx
+!docs/**/*.xlsx
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+
+# Build / binaries
+dist/
+build/
+*.exe
+*.app
